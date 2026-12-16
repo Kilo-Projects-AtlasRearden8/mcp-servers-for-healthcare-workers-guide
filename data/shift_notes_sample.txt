@@ -1,0 +1,22 @@
+SHIFT NOTES SAMPLE -- FICTIONAL EXAMPLE DATA ONLY (NOT REAL PATIENTS)
+Med-Surg Unit B -- Day shift -- 2026-10-03
+Charge nurse: J. Rivera, RN
+
+Patient: A. Bennett (Room 312) -- post-op day 2, appendectomy.
+Discharge medications due tomorrow morning: acetaminophen 500 mg PO.
+Diet: regular. Activity: ambulate with assist.
+
+Patient: R. Okafor (Room 314) -- community-acquired pneumonia, day 4.
+On IV ceftriaxone. Oxygen 2 L nasal cannula as needed.
+Due for discharge meds review with pharmacy tomorrow.
+
+Patient: M. Dubois (Room 316) -- total knee replacement, day 3.
+Pain controlled on scheduled acetaminophen and PRN oxycodone.
+Physical therapy tomorrow morning. Discharge medications being reconciled.
+
+Patient: T. Washington (Room 318) -- CHF exacerbation, day 2.
+Daily weights, strict intake and output. Lasix 20 mg PO daily.
+Cardiology consult pending.
+
+Notes end. Replace this file with your own shift notes. Never include real
+patient names, birth dates, medical record numbers, or other identifying data.

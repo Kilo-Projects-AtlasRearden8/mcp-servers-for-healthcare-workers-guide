@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>5. Safety and Troubleshooting — MCP Servers for Healthcare Workers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>MCP Servers for Healthcare Workers</h1>
+  <p>A beginner manual for nurses and clinic staff building local AI connections to shift notes, supply lists, and CE credits.</p>
+  <p><strong>By Dylan Asdale and Asdale Dynamics, LLC.</strong> Education and organization only — never medical advice.</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="introduction.html">1. Introduction</a></li>
+    <li><a href="first-server.html">2. Your First MCP Server</a></li>
+    <li><a href="servers.html">3. Supply List and CE Credits</a></li>
+    <li><a href="checklist.html">4. Printable Checklist</a></li>
+    <li><a href="safety.html">5. Safety and Troubleshooting</a></li>
+  </ul>
+</nav>
+
+<main>
+  <h2>5. Safety and Troubleshooting</h2>
+
+  <h3>The most important rule: never medical advice</h3>
+  <p>This guide, the example servers, and the sample data files are for <strong>education and organization only</strong>. They do not diagnose conditions, recommend treatments, or tell you how to care for any patient. Clinical decisions always belong to you and your care team, using your organization's approved protocols.</p>
+  <p>The sample data files contain fictional patients only. They are not real medical records.</p>
+
+  <h3>Privacy rules for healthcare workers</h3>
+  <ul>
+    <li>Never put real patient data into a public AI. Do not paste patient names, birth dates, medical record numbers, phone numbers, addresses, or any identifying health information into an AI chat unless your compliance or IT department has explicitly approved it.</li>
+    <li>These servers run locally. The MCP servers in this guide read files on your own computer and do not transmit data by themselves. However, the AI client you connect them to might send data elsewhere. Check your AI client's privacy settings before connecting it to work files.</li>
+    <li>Use fictional data for practice. The <code>data/</code> folder contains example files with made-up patients. Practice with those until you are certain about your workplace's rules.</li>
+    <li>Back up your files. Copy your <code>data/</code> folder to approved storage regularly.</li>
+    <li>When in doubt, ask. Your compliance officer, IT department, or nurse informaticist can tell you what is allowed.</li>
+  </ul>
+
+  <h3>Common problems and fixes</h3>
+  <dl>
+    <dt>"python3: command not found"</dt>
+    <dd>Python is not installed or not on your PATH. Install Python from python.org. On Windows, check "Add Python to PATH" during installation. Then open a new terminal and try <code>python3 --version</code> again.</dd>
+
+    <dt>"No such file or directory: mcp_servers/shift_notes_server.py"</dt>
+    <dd>You are not in the project folder. Run <code>cd mcp-servers-for-healthcare-workers-guide</code> and confirm you see the <code>mcp_servers</code> folder.</dd>
+
+    <dt>The server starts but nothing happens</dt>
+    <dd>That is normal. MCP servers wait for messages and do not print a welcome banner. Send it an <code>initialize</code> request to confirm it is alive.</dd>
+
+    <dt>The server returns an error for a tool I called</dt>
+    <dd>Check the tool name spelling: <code>read_shift_notes</code>, <code>search_shift_notes</code>, <code>list_supplies</code>, <code>check_stock</code>, <code>list_ce_credits</code>, <code>credits_due</code>. Check that you provided required arguments (for example, <code>keyword</code> for search, <code>item_name</code> for check_stock). Confirm the data file exists in the <code>data/</code> folder.</dd>
+
+    <dt>Search returns no matches</dt>
+    <dd>The search is case-insensitive, but the keyword must appear somewhere in the line. Try a broader keyword. Confirm your notes file actually contains the word.</dd>
+
+    <dt>check_stock says OK when I expect LOW</dt>
+    <dd>The server compares <code>quantity</code> to <code>reorder_level</code> in your CSV. An item is LOW only when quantity is less than or equal to the reorder level.</dd>
+
+    <dt>credits_due returns nothing</dt>
+    <dd>The server lists credits whose <code>status</code> is <code>due</code>, <code>expiring</code>, or <code>expired</code>. If all your credits say <code>current</code>, the list will be empty.</dd>
+
+    <dt>I edited a data file but the server still shows old data</dt>
+    <dd>Save as UTF-8 plain text and restart the server after editing any data file or server file.</dd>
+
+    <dt>I accidentally put real patient data in a file</dt>
+    <dd>Delete the file or remove the patient data immediately. Notify your compliance or IT department per your organization's breach policy. Do not connect an AI client to the file until it has been cleaned.</dd>
+  </dl>
+
+  <h3>Where to get help</h3>
+  <ul>
+    <li>Read this guide again from the beginning — most problems are solved by following the steps in order.</li>
+    <li>Check the printable checklist (<a href="checklist.html">4. Printable Checklist</a>).</li>
+    <li>The project's automated tests confirm the servers work: run <code>python3 -m pytest</code> in the project folder.</li>
+    <li>Your organization's IT or compliance department is the right place for workplace-specific questions about AI and patient data.</li>
+  </ul>
+
+  <p><strong>This manual was written by Dylan Asdale and is published by Asdale Dynamics, LLC</strong> (Indiana, formed October 2026). Education and organization only — never medical advice.</p>
+</main>
+
+<footer>
+  <p>MCP Servers for Healthcare Workers &middot; Written by Dylan Asdale &middot; Published by <strong>Asdale Dynamics, LLC</strong> (Indiana, formed October 2026)</p>
+  <p>Education and organization only — never medical advice.</p>
+</footer>
+
+</body>
+</html>

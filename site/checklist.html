@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4. Printable Checklist — MCP Servers for Healthcare Workers</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .checkbox-list li { margin-bottom: 0.5em; }
+  @media print {
+    nav, footer { display: none; }
+    body { font-size: 12pt; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MCP Servers for Healthcare Workers</h1>
+  <p>A beginner manual for nurses and clinic staff building local AI connections to shift notes, supply lists, and CE credits.</p>
+  <p><strong>By Dylan Asdale and Asdale Dynamics, LLC.</strong> Education and organization only — never medical advice.</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="introduction.html">1. Introduction</a></li>
+    <li><a href="first-server.html">2. Your First MCP Server</a></li>
+    <li><a href="servers.html">3. Supply List and CE Credits</a></li>
+    <li><a href="checklist.html">4. Printable Checklist</a></li>
+    <li><a href="safety.html">5. Safety and Troubleshooting</a></li>
+  </ul>
+</nav>
+
+<main>
+  <h2>4. Printable Checklist: Running Your MCP Servers</h2>
+  <p>Print this page and keep it at your desk or nurses' station. Check each box as you complete it.</p>
+
+  <h3>Before you begin</h3>
+  <ul class="checkbox-list">
+    <li>[ ] I have Python installed (<code>python3 --version</code> shows a version number).</li>
+    <li>[ ] I have the project folder open in a terminal.</li>
+    <li>[ ] I know this is education and organization only — never medical advice.</li>
+    <li>[ ] I will not put real patient names or identifying data into the example files.</li>
+  </ul>
+
+  <h3>Day one: get the first server running</h3>
+  <ul class="checkbox-list">
+    <li>[ ] Open a terminal in the project folder.</li>
+    <li>[ ] Run <code>python3 --version</code> to confirm Python is available.</li>
+    <li>[ ] Look at <code>data/shift_notes_sample.txt</code> (fictional example data).</li>
+    <li>[ ] Start the server: <code>python3 mcp_servers/shift_notes_server.py</code></li>
+    <li>[ ] In another terminal, run <code>initialize</code> and confirm the server answers.</li>
+    <li>[ ] Run <code>tools/list</code> and confirm <code>read_shift_notes</code> and <code>search_shift_notes</code> appear.</li>
+    <li>[ ] Run <code>read_shift_notes</code> and confirm the full notes come back.</li>
+    <li>[ ] Run <code>search_shift_notes</code> with keyword "discharge" and confirm matching lines return.</li>
+    <li>[ ] Stop the server with <code>Ctrl+C</code>.</li>
+  </ul>
+
+  <h3>Day two: add supplies and CE credits</h3>
+  <ul class="checkbox-list">
+    <li>[ ] Start the supply server: <code>python3 mcp_servers/supply_list_server.py</code></li>
+    <li>[ ] Run <code>list_supplies</code> and confirm your items appear.</li>
+    <li>[ ] Run <code>check_stock</code> for one item and confirm it says OK or LOW — reorder.</li>
+    <li>[ ] Stop the supply server.</li>
+    <li>[ ] Start the CE server: <code>python3 mcp_servers/ce_credits_server.py</code></li>
+    <li>[ ] Run <code>list_ce_credits</code> and confirm your courses appear.</li>
+    <li>[ ] Run <code>credits_due</code> and confirm due/expiring courses appear.</li>
+    <li>[ ] Stop the CE server.</li>
+  </ul>
+
+  <h3>Weekly habit</h3>
+  <ul class="checkbox-list">
+    <li>[ ] Open each data file and check that it still matches your current notes, supplies, and CE credits.</li>
+    <li>[ ] Add new shift notes, supplies, or completed courses to the right file.</li>
+    <li>[ ] Re-run <code>credits_due</code> before your CE renewal deadline.</li>
+    <li>[ ] Back up the <code>data/</code> folder (copy it to a USB drive or your organization's approved storage).</li>
+  </ul>
+
+  <h3>Safety reminders (never skip)</h3>
+  <ul class="checkbox-list">
+    <li>[ ] Example data is fictional. Do not treat it as real patient information.</li>
+    <li>[ ] Never paste real patient names, birth dates, medical record numbers, or other identifying health data into an AI chat unless your compliance or IT department has approved it.</li>
+    <li>[ ] These servers run locally on your computer. They do not send data to the internet by themselves — but the AI client you connect them to might. Check your AI client's privacy settings.</li>
+    <li>[ ] This guide never gives medical advice. Clinical decisions belong to you and your care team.</li>
+  </ul>
+
+  <p>When something does not work, see <a href="safety.html">5. Safety and Troubleshooting</a>.</p>
+
+  <p><strong>Project:</strong> MCP Servers for Healthcare Workers<br>
+  <strong>Credit:</strong> Dylan Asdale, Asdale Dynamics, LLC (Indiana, formed October 2026)<br>
+  <strong>Version:</strong> 1.0 — Education and organization only</p>
+</main>
+
+<footer>
+  <p>MCP Servers for Healthcare Workers &middot; Written by Dylan Asdale &middot; Published by <strong>Asdale Dynamics, LLC</strong> (Indiana, formed October 2026)</p>
+  <p>Education and organization only — never medical advice.</p>
+</footer>
+
+</body>
+</html>

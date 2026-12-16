@@ -1,0 +1,11 @@
+item,quantity,unit,reorder_level,location
+Nitrile gloves (size M),12,boxes,4,Supply closet A
+Nitrile gloves (size L),8,boxes,4,Supply closet A
+Alcohol prep pads,200,count,50,Supply closet A
+Saline flush syringes,10,boxes,3,Med room
+Blood pressure cuff (adult),3,each,1,Supply closet B
+Pulse oximeter probes,6,each,2,Supply closet B
+IV start kits,4,kits,2,Med room
+Gauze pads 4x4,15,packs,5,Supply closet A
+Isolation gowns,20,each,5,Supply closet A
+Sharps container,1,each,1,Med room

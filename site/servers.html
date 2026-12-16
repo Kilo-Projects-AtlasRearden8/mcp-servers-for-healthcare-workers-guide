@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3. Supply List and CE Credits Servers — MCP Servers for Healthcare Workers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>MCP Servers for Healthcare Workers</h1>
+  <p>A beginner manual for nurses and clinic staff building local AI connections to shift notes, supply lists, and CE credits.</p>
+  <p><strong>By Dylan Asdale and Asdale Dynamics, LLC.</strong> Education and organization only — never medical advice.</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="introduction.html">1. Introduction</a></li>
+    <li><a href="first-server.html">2. Your First MCP Server</a></li>
+    <li><a href="servers.html">3. Supply List and CE Credits</a></li>
+    <li><a href="checklist.html">4. Printable Checklist</a></li>
+    <li><a href="safety.html">5. Safety and Troubleshooting</a></li>
+  </ul>
+</nav>
+
+<main>
+  <h2>3. Supply List and CE Credits Servers</h2>
+  <p>You already have a shift-notes server running. In this lesson you will add two more:</p>
+  <ul>
+    <li><strong>Supply list server</strong> — answers "what supplies do we have?" and "is item X low on stock?"</li>
+    <li><strong>CE credits server</strong> — answers "what CE credits do I have?" and "which credits are due or expiring?"</li>
+  </ul>
+  <p>Each server reads its own plain file in the <code>data/</code> folder. Estimated time: 15 minutes.</p>
+
+  <h3>Step 1: Look at the example data files</h3>
+  <p>Open <code>data/supply_list_sample.csv</code> and <code>data/ce_credits_sample.csv</code> in a text editor. Both are CSV files — plain text tables where each line is one record and columns are separated by commas.</p>
+  <p><strong>Supply list</strong> columns: item, quantity, unit, reorder_level, location. Example:</p>
+  <pre><code>Nitrile gloves (size M),12,boxes,4,Supply closet A
+Sharps container,1,each,1,Med room</code></pre>
+  <p>If quantity is less than or equal to reorder_level, the server reports the item as <strong>LOW — reorder</strong>.</p>
+  <p><strong>CE credits</strong> columns: course, provider, credits, date_completed, expires, status. Example:</p>
+  <pre><code>Domestic Violence Recognition,NurseEd,2,2025-11-05,2026-11-05,due
+Fall Prevention in Acute Care,HealthCE,1,2025-09-12,2026-09-12,expiring</code></pre>
+  <p>If status is <code>due</code>, <code>expiring</code>, or <code>expired</code>, the CE server lists it under "credits due or expiring".</p>
+  <p>These files are fictional examples. Replace them with your own supply list and CE tracker when you use this for real. Never include real patient data.</p>
+
+  <h3>Step 2: Run the supply list server</h3>
+  <pre><code>python3 mcp_servers/supply_list_server.py</code></pre>
+  <p>Send a <code>tools/call</code> request for <code>list_supplies</code> with no arguments. You get back every supply item, its quantity, unit, reorder level, and location. Then check one item:</p>
+  <pre><code>{"name": "check_stock", "arguments": {"item_name": "Sharps container"}}</code></pre>
+  <p>Because the example quantity is 1 and the reorder level is 1, the answer says <code>LOW — reorder</code>. Try "Alcohol prep pads" (quantity 200, reorder 50) and you will see <code>OK</code>. Stop the server with <code>Ctrl+C</code>.</p>
+
+  <h3>Step 3: Run the CE credits server</h3>
+  <pre><code>python3 mcp_servers/ce_credits_server.py</code></pre>
+  <p>List all credits:</p>
+  <pre><code>{"name": "list_ce_credits", "arguments": {}}</code></pre>
+  <p>See what is due:</p>
+  <pre><code>{"name": "credits_due", "arguments": {}}</code></pre>
+  <p>In the example data, "Domestic Violence Recognition" (status: due) and "Fall Prevention in Acute Care" (status: expiring) appear. Everything marked <code>current</code> stays out of the list. Stop the server with <code>Ctrl+C</code>.</p>
+
+  <h3>Step 4: Putting it together with a local AI</h3>
+  <p>So far you tested each server by hand with JSON-RPC messages. The real payoff comes when a local AI client connects to all three servers at once. Then you can ask one question and let the AI decide which tools to use:</p>
+  <blockquote>"Which patients need discharge medications tomorrow, and do we have enough nitrile gloves in stock?"</blockquote>
+  <p>The AI would call <code>search_shift_notes</code> on the shift-notes server and <code>check_stock</code> on the supply server, then combine the answers into one plain-English reply.</p>
+
+  <h3>Step 5: Customizing the servers</h3>
+  <ul>
+    <li><strong>Change the data files.</strong> Replace the files in <code>data/</code> with your own. The servers read them every time they start.</li>
+    <li><strong>Change file locations.</strong> Edit the <code>DATA_DIR</code> line at the top of each server file (<code>mcp_servers/*_server.py</code>) — one line per server.</li>
+    <li><strong>Add more tools.</strong> Each server file has a <code>build_server()</code> function where tools are registered.</li>
+  </ul>
+  <p>If you edit a server file, save it and restart the server to test your changes.</p>
+  <p><strong>Next:</strong> <a href="checklist.html">4. Printable Checklist</a></p>
+</main>
+
+<footer>
+  <p>MCP Servers for Healthcare Workers &middot; Written by Dylan Asdale &middot; Published by <strong>Asdale Dynamics, LLC</strong> (Indiana, formed October 2026)</p>
+  <p>Education and organization only — never medical advice.</p>
+</footer>
+
+</body>
+</html>

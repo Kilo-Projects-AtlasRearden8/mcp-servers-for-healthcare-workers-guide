@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2. Your First MCP Server — MCP Servers for Healthcare Workers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>MCP Servers for Healthcare Workers</h1>
+  <p>A beginner manual for nurses and clinic staff building local AI connections to shift notes, supply lists, and CE credits.</p>
+  <p><strong>By Dylan Asdale and Asdale Dynamics, LLC.</strong> Education and organization only — never medical advice.</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="introduction.html">1. Introduction</a></li>
+    <li><a href="first-server.html">2. Your First MCP Server</a></li>
+    <li><a href="servers.html">3. Supply List and CE Credits</a></li>
+    <li><a href="checklist.html">4. Printable Checklist</a></li>
+    <li><a href="safety.html">5. Safety and Troubleshooting</a></li>
+  </ul>
+</nav>
+
+<main>
+  <h2>2. Your First MCP Server: Shift Notes</h2>
+  <p><strong>What you will do.</strong> You will run your first MCP server on your own computer. It will read the example shift-notes file in this project and answer questions from you. By the end, you will have checked that Python is installed, started the shift-notes MCP server, asked it to read your notes and search for a keyword, and seen the answer come back from a local program, not from a website. Estimated time: 20 minutes. No coding required.</p>
+
+  <h3>Step 0: Open a terminal</h3>
+  <p>All commands run in a terminal (command prompt or console). On Windows, open PowerShell. On Mac, open Terminal. On Linux, open your terminal application. Leave it open — you will come back to it.</p>
+
+  <h3>Step 1: Get the project files</h3>
+  <p>Open your terminal in the project folder:</p>
+  <pre><code>cd mcp-servers-for-healthcare-workers-guide</code></pre>
+  <p>You should see folders named <code>data</code>, <code>docs</code>, <code>mcp_servers</code>, <code>site</code>, and <code>tests</code>.</p>
+
+  <h3>Step 2: Check that Python is installed</h3>
+  <p>The servers use only the Python standard library, so you do not need to install anything else. Run:</p>
+  <pre><code>python3 --version</code></pre>
+  <p>If you see something like <code>Python 3.13.x</code>, you are ready. If <code>python3</code> is not found, try <code>python --version</code>. If neither works, install Python from python.org.</p>
+
+  <h3>Step 3: Look at the example shift-notes file</h3>
+  <p>Open <code>data/shift_notes_sample.txt</code> in any text editor. The first line says:</p>
+  <pre><code>SHIFT NOTES SAMPLE -- FICTIONAL EXAMPLE DATA ONLY (NOT REAL PATIENTS)</code></pre>
+  <p>That warning matters. This file is an example. When you use this for real, you will replace it with your own notes file — and you will never put real patient names or identifying data into it unless your workplace has approved it.</p>
+
+  <h3>Step 4: Start the shift-notes server</h3>
+  <p>Start the server program at <code>mcp_servers/shift_notes_server.py</code>:</p>
+  <pre><code>python3 mcp_servers/shift_notes_server.py</code></pre>
+  <p>When the server starts, it will look like nothing happened. That is normal — MCP servers wait for messages and do not print anything until they receive a request. Keep it running and open a second terminal window.</p>
+
+  <h3>Step 5: Test the server</h3>
+  <p>In your second terminal, go to the same project folder and run this Python snippet (save it as <code>test_server.py</code> if your shell does not support multi-line input):</p>
+  <pre><code>import json, subprocess, sys
+
+proc = subprocess.Popen(
+    [sys.executable, "mcp_servers/shift_notes_server.py"],
+    stdin=subprocess.PIPE,
+    stdout=subprocess.PIPE,
+    text=True,
+)
+
+def send(msg):
+    proc.stdin.write(json.dumps(msg) + "\n")
+    proc.stdin.flush()
+    return proc.stdout.readline()
+
+print(send({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}))
+print(send({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}))
+print(send({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "read_shift_notes", "arguments": {}}}))
+
+proc.stdin.close()
+proc.wait()
+</code></pre>
+  <p>You should see three JSON responses. The last one contains the full shift-notes text. That means the server read your file and sent it back — locally, on your machine.</p>
+
+  <h3>Step 6: Search the notes</h3>
+  <p>Search for a keyword. Replace <code>read_shift_notes</code> in the snippet with <code>search_shift_notes</code> and add arguments:</p>
+  <pre><code>{"name": "search_shift_notes", "arguments": {"keyword": "discharge"}}</code></pre>
+  <p>Run it again. You should get back only the lines that mention discharge medications — not the whole file. Try other keywords like "knee" or "pneumonia" to see what matches.</p>
+
+  <h3>Step 7: What just happened</h3>
+  <p>You ran a real MCP server. Its anatomy:</p>
+  <ul>
+    <li><code>mcp_servers/shift_notes_server.py</code> — the server program.</li>
+    <li><code>data/shift_notes_sample.txt</code> — the file it reads.</li>
+    <li><code>mcp_base.py</code> — the shared helper that handles the MCP protocol (you do not need to edit this).</li>
+    <li>JSON-RPC — the message format the AI and server use to talk to each other.</li>
+  </ul>
+  <p>The server does three things: <code>initialize</code> introduces itself as "shift-notes-server"; <code>tools/list</code> advertises two tools (<code>read_shift_notes</code> and <code>search_shift_notes</code>); <code>tools/call</code> runs a tool and returns the result as text.</p>
+
+  <h3>Step 8: Stop the server</h3>
+  <p>Press <code>Ctrl+C</code> in the terminal running the server to stop it.</p>
+  <p><strong>Next:</strong> <a href="servers.html">3. Supply List and CE Credits Servers</a></p>
+</main>
+
+<footer>
+  <p>MCP Servers for Healthcare Workers &middot; Written by Dylan Asdale &middot; Published by <strong>Asdale Dynamics, LLC</strong> (Indiana, formed October 2026)</p>
+  <p>Education and organization only — never medical advice.</p>
+</footer>
+
+</body>
+</html>

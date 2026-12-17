@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "shift-notes": {
+      "command": "python3",
+      "args": ["/absolute/path/to/mcp-servers-for-healthcare-workers-guide/mcp_servers/shift_notes_server.py"]
+    },
+    "supply-list": {
+      "command": "python3",
+      "args": ["/absolute/path/to/mcp-servers-for-healthcare-workers-guide/mcp_servers/supply_list_server.py"]
+    },
+    "ce-credits": {
+      "command": "python3",
+      "args": ["/absolute/path/to/mcp-servers-for-healthcare-workers-guide/mcp_servers/ce_credits_server.py"]
+    }
+  }
+}
